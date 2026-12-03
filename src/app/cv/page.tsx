@@ -47,10 +47,10 @@ export default function CurriculumPage() {
         <p className="mt-4 text-xl text-muted">Desarrollador Full Stack</p>
         <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
           <a
-            href="mailto:rufinoratti@gmail.com"
+            href="mailto:rufinorattiedu@gmail.com"
             className="underline decoration-border underline-offset-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           >
-            rufinoratti@gmail.com
+            rufinorattiedu@gmail.com
           </a>
           <a
             href="https://github.com/rufinoratti"
@@ -77,10 +77,10 @@ export default function CurriculumPage() {
             Perfil
           </h2>
           <p className="mt-4 max-w-[65ch] leading-relaxed text-muted">
-            Desarrollador full stack con experiencia en productos web para
-            clientes y proyectos propios. Trabajo desde la definición de la
-            interfaz hasta integraciones y lógica de negocio, con foco en
-            claridad, rendimiento y usabilidad.
+            Desarrollador full stack con experiencia en aplicaciones web reales.
+            Construyo soluciones de punta a punta: interfaces accesibles, lógica
+            de negocio, bases de datos e integraciones con servicios externos,
+            con foco en productos mantenibles y en la experiencia de usuario.
           </p>
         </section>
 
@@ -90,16 +90,26 @@ export default function CurriculumPage() {
           </h2>
           <div className="mt-5 border-t border-border">
             <article className="grid gap-2 py-6 sm:grid-cols-[180px_1fr] sm:gap-8">
-              <p className="font-mono text-sm text-muted">Jul 2023 — Actualidad</p>
+              <p className="font-mono text-sm text-muted">Oct 2026 — Actualidad</p>
               <div>
-                <h3 className="font-medium text-ink">
-                  Desarrollador Full Stack Freelance
-                </h3>
+                <h3 className="font-medium text-ink">Desarrollador Full Stack</h3>
+                <p className="mt-1 text-sm text-muted">Nomatalk · Remoto</p>
+                <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
+                  <li>Desarrollo y mantenimiento del frontend y backend de la aplicación web.</li>
+                  <li>Implementación de funcionalidades, resolución de errores y mejora continua del código.</li>
+                  <li>Gestión autónoma de tareas y participación en decisiones técnicas.</li>
+                </ul>
+              </div>
+            </article>
+            <article className="grid gap-2 border-t border-border py-6 sm:grid-cols-[180px_1fr] sm:gap-8">
+              <p className="font-mono text-sm text-muted">Jul 2023 — Sep 2026</p>
+              <div>
+                <h3 className="font-medium text-ink">Desarrollador Frontend Freelance</h3>
                 <p className="mt-1 text-sm text-muted">Remoto</p>
                 <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
-                  <li>Desarrollo de sitios y aplicaciones con React, Next.js y Tailwind CSS.</li>
-                  <li>Implementación de interfaces, integraciones y estructuras reutilizables.</li>
-                  <li>Trabajo directo con clientes: alcance, ejecución y entrega de soluciones.</li>
+                  <li>Desarrollo de interfaces responsivas con React, HTML, CSS y Tailwind CSS.</li>
+                  <li>Creación de componentes reutilizables y optimización de recursos y tiempos de carga.</li>
+                  <li>Foco en usabilidad, rendimiento y accesibilidad.</li>
                 </ul>
               </div>
             </article>
@@ -121,7 +131,7 @@ export default function CurriculumPage() {
                   Universidad Argentina de la Empresa (UADE)
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-muted">
-                  28 de 41 materias aprobadas · promedio 7,63.
+                  Cuarto año · 28 de 40 materias aprobadas.
                 </p>
               </div>
             </article>

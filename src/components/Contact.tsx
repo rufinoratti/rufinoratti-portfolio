@@ -24,7 +24,7 @@ export default function Contact() {
         <Reveal delay={0.2}>
           <div className="mt-10 flex flex-col items-center gap-5 sm:flex-row sm:justify-center">
             <a
-              href="mailto:rufinoratti@gmail.com"
+              href="mailto:rufinorattiedu@gmail.com"
               className="flex items-center gap-2.5 rounded-full bg-ink px-7 py-3 text-sm font-medium text-surface transition-[opacity,transform] duration-200 ease-out-expo hover:opacity-90 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
               <Envelope weight="bold" className="h-4 w-4" />

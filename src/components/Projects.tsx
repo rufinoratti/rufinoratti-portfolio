@@ -6,6 +6,14 @@ import Image from "next/image";
 
 const projects = [
   {
+    title: "Nomatalk · Idiomas que se caminan",
+    description:
+      "Landing para una propuesta de intercambio de idiomas que conecta a viajeros y locales a través de caminatas por la ciudad.",
+    tags: ["Landing page", "Diseño Web"],
+    url: "https://nomatalk.com.ar/",
+    image: "/nomatalk.png",
+  },
+  {
     title: "PassNow",
     description:
       "Plataforma para descubrir, comprar y gestionar entradas de eventos, con panel para organizadores y accesos mediante código QR.",
@@ -101,9 +109,8 @@ export default function Projects() {
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 1024px, 100vw"
-                  className="object-contain p-4 transition-transform duration-500 ease-out-expo group-hover:scale-[1.01]"
+                  className="object-cover object-center transition-transform duration-500 ease-out-expo group-hover:scale-[1.01]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" aria-hidden="true" />
               </div>
               <div className="p-6 sm:p-8">
                 <div className="flex items-start justify-between gap-4">
