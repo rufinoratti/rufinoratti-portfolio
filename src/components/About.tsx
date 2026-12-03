@@ -12,11 +12,10 @@ export default function About() {
         <Reveal delay={0.1}>
           <p className="max-w-[65ch] text-lg leading-relaxed text-muted">
             Soy Rufino, desarrollador full stack y estudiante de Gestión de
-            Tecnología de la Información en UADE. Desarrollo productos web de
-            punta a punta: desde interfaces claras hasta integraciones y lógica
-            de negocio. Trabajo de forma independiente con clientes de distintos
-            rubros, acompañando cada proyecto desde la idea hasta su puesta en
-            producción.
+            Tecnología de la Información en UADE. Construyo aplicaciones web de
+            punta a punta, desde interfaces accesibles hasta lógica de negocio,
+            bases de datos e integraciones con servicios externos. Me enfoco en
+            crear productos mantenibles y centrados en la experiencia de usuario.
           </p>
         </Reveal>
       </div>

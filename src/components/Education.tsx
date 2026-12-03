@@ -14,30 +14,29 @@ const education: TimelineItem[] = [
     subtitle: "Universidad Argentina de la Empresa (UADE)",
     period: "2023 - Actualidad",
     description:
-      "Carrera enfocada en gestión de proyectos tecnológicos, análisis de sistemas y liderazgo de equipos. 28 de 41 materias aprobadas · promedio 7,63.",
+      "Cuarto año · 28 de 40 materias aprobadas.",
   },
 ];
 
 const experience: TimelineItem[] = [
   {
-    title: "Desarrollador Full Stack Freelance",
-    subtitle: "Remoto",
-    period: "Jul 2023 – Actualidad",
+    title: "Desarrollador Full Stack",
+    subtitle: "Nomatalk · Remoto",
+    period: "Oct 2026 – Actualidad",
     highlights: [
-      "Desarrollo de sitios y aplicaciones web con React, Next.js, Tailwind CSS y herramientas modernas.",
-      "Implementación de interfaces, integraciones y estructuras reutilizables para frontend y backend.",
-      "Priorización de usabilidad, rendimiento, accesibilidad y diseño responsive.",
-      "Trabajo directo con clientes: relevamiento, definición de alcance y entrega de soluciones.",
+      "Desarrollo y mantenimiento del frontend y backend de la aplicación web.",
+      "Implementación de funcionalidades, resolución de errores y mejora continua del código.",
+      "Gestión autónoma de tareas, desde el análisis de requerimientos hasta la implementación, y participación en decisiones técnicas.",
     ],
   },
   {
-    title: "Gestión de Stock y Coordinación de Barra",
-    subtitle: "Sector gastronómico y eventos",
-    period: "Experiencia previa",
+    title: "Desarrollador Frontend Freelance",
+    subtitle: "Remoto",
+    period: "Jul 2023 – Sep 2026",
     highlights: [
-      "Gestión de stock, pedidos y proveedores en contextos de alta demanda.",
-      "Coordinación operativa de equipos en eventos y establecimientos gastronómicos.",
-      "Atención al cliente y resolución de necesidades en tiempo real.",
+      "Desarrollo de interfaces responsivas con React, HTML, CSS y Tailwind CSS.",
+      "Creación de componentes reutilizables y sitios enfocados en usabilidad, rendimiento y accesibilidad.",
+      "Optimización de recursos y tiempos de carga para distintos dispositivos.",
     ],
   },
 ];
