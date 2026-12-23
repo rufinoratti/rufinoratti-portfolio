@@ -105,12 +105,12 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
               </dl>
             </div>
           </div>
-          <div className="mx-auto mt-12 max-h-72 max-w-3xl overflow-hidden px-6 pt-4 sm:max-h-[32rem] sm:px-0">
+          <div className="mt-12 px-5 pb-5 sm:px-14 sm:pb-14">
             <ProjectCover
               project={project}
               eager
-              sizes="(min-width: 768px) 768px, 100vw"
-              className="rounded-t-2xl"
+              sizes="(min-width: 1152px) 976px, 100vw"
+              className="rounded-2xl sm:rounded-3xl"
             />
           </div>
         </header>

@@ -74,11 +74,11 @@ export const featuredProjects: FeaturedProject[] = [
       accent: "#bdb9ff",
     },
     cover: {
-      src: "/proyectos/passnow-tablero.webp",
-      width: 1520,
-      height: 1128,
-      alt: "Panel de PassNow con recaudación, entradas vendidas, ocupación, RRPP activos y ritmo de ventas",
-      caption: "Panel para productoras, con datos de ejemplo.",
+      src: "/proyectos/passnow-web.webp",
+      width: 2000,
+      height: 1250,
+      alt: "Página de PassNow para productoras, con el título Vendé más, gestioná mejor y un resumen de ventas",
+      caption: "Página para productoras.",
     },
     gallery: [
       {
@@ -136,21 +136,13 @@ export const featuredProjects: FeaturedProject[] = [
       accent: "#2f5f49",
     },
     cover: {
-      src: "/proyectos/nomatalk-app.webp",
-      width: 1179,
-      height: 1047,
-      alt: "Dos pantallas de Nomatalk: inicio de un guía con su agenda y lista de caminatas",
-      caption: "Inicio de un guía y lista de caminatas.",
+      src: "/proyectos/nomatalk-web.webp",
+      width: 2000,
+      height: 1250,
+      alt: "Página de inicio de Nomatalk, con el título Walk & Talk Language Sessions sobre un paisaje de árboles",
+      caption: "Página de inicio.",
     },
-    gallery: [
-      {
-        src: "/proyectos/nomatalk-inicio.webp",
-        width: 2000,
-        height: 1250,
-        alt: "Inicio de Nomatalk con accesos para practicar un idioma y para profesores",
-        caption: "Inicio público, con accesos para estudiantes y profes.",
-      },
-    ],
+    gallery: [],
     context:
       "Nomatalk propone practicar idiomas fuera del aula: una persona elige a su guía, solicita un horario y se encuentran para caminar y conversar. El producto está en beta en Buenos Aires.",
     work: {
@@ -202,11 +194,11 @@ export const featuredProjects: FeaturedProject[] = [
       accent: "#1c1608",
     },
     cover: {
-      src: "/proyectos/rematix-app.webp",
-      width: 1082,
-      height: 730,
-      alt: "Tres pantallas de Rematix: bienvenida, inicio con subastas activas y resumen de un lote ganado",
-      caption: "Bienvenida, subastas activas y liquidación de un lote ganado.",
+      src: "/proyectos/rematix-logo.webp",
+      width: 2000,
+      height: 1250,
+      alt: "Logotipo de Rematix con el lema Excelencia en subastas",
+      caption: "Logotipo de la pantalla de inicio.",
     },
     gallery: [],
     context:

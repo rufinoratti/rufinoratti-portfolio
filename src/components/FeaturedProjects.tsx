@@ -10,7 +10,7 @@ function FeaturedCard({ project, wide }: { project: FeaturedProject; wide: boole
     <article
       style={{ backgroundColor: tone.background, color: tone.foreground }}
       className={`group relative grid h-full overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] ${
-        wide ? "lg:min-h-[30rem] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : "grid-rows-[1fr_auto]"
+        wide ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : "grid-rows-[1fr_auto]"
       }`}
     >
       <div className="flex flex-col p-7 sm:p-10">
@@ -49,25 +49,20 @@ function FeaturedCard({ project, wide }: { project: FeaturedProject; wide: boole
         </p>
       </div>
       <div
-        className={
-          wide
-            ? "relative h-64 sm:h-96 lg:h-auto"
-            : "h-64 overflow-hidden px-7 sm:h-80 sm:px-10"
-        }
+        className={`px-5 pb-5 sm:px-8 sm:pb-8 ${wide ? "lg:self-center lg:py-10 lg:pl-0 lg:pr-10" : ""}`}
       >
-        <div
-          className={`transition-[translate,scale] duration-700 ease-out-expo group-hover:-translate-y-3 group-hover:scale-[1.02] ${
-            wide
-              ? "absolute left-7 top-2 w-[115%] sm:left-10 lg:left-4 lg:top-14 lg:w-[108%]"
-              : ""
-          }`}
-        >
-          <ProjectCover
-            project={project}
-            eager={wide}
-            sizes="(min-width: 1024px) 680px, 110vw"
-            className={wide ? "rounded-2xl shadow-2xl shadow-black/40" : ""}
-          />
+        <div className="overflow-hidden rounded-2xl sm:rounded-3xl">
+          <div className="transition-[scale] duration-700 ease-out-expo group-hover:scale-[1.04]">
+            <ProjectCover
+              project={project}
+              eager={wide}
+              sizes={
+                wide
+                  ? "(min-width: 1024px) 620px, 100vw"
+                  : "(min-width: 1024px) 480px, 100vw"
+              }
+            />
+          </div>
         </div>
       </div>
     </article>
