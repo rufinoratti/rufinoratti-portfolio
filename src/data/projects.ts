@@ -194,11 +194,11 @@ export const featuredProjects: FeaturedProject[] = [
       accent: "#1c1608",
     },
     cover: {
-      src: "/proyectos/rematix-logo.webp",
-      width: 2000,
-      height: 1250,
-      alt: "Logotipo de Rematix con el lema Excelencia en subastas",
-      caption: "Logotipo de la pantalla de inicio.",
+      src: "/proyectos/rematix-app.webp",
+      width: 1600,
+      height: 1000,
+      alt: "Cuatro pantallas de Rematix: bienvenida, inicio con subastas activas, perfil y resumen de un lote ganado",
+      caption: "Bienvenida, subastas activas, perfil y lote ganado.",
     },
     gallery: [],
     context:
