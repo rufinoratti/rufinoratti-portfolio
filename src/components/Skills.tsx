@@ -1,6 +1,7 @@
 import { Database, FileText, Sparkles, type LucideIcon } from "lucide-react";
 import {
   siCss,
+  siExpress,
   siFramer,
   siGit,
   siGithub,
@@ -32,6 +33,7 @@ const logos: Record<string, SimpleIcon> = {
   CSS: siCss,
   "Tailwind CSS": siTailwindcss,
   "Node.js": siNodedotjs,
+  Express: siExpress,
   PostgreSQL: siPostgresql,
   Supabase: siSupabase,
   "Mercado Pago API": siMercadopago,

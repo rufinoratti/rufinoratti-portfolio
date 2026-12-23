@@ -17,6 +17,7 @@ export type Entry = {
   title: string;
   place: string;
   period: string;
+  summary?: string;
   points: string[];
 };
 
@@ -25,6 +26,8 @@ export const experience: Entry[] = [
     title: "Desarrollador Full Stack",
     place: "Nomatalk · Remoto",
     period: "Oct 2026 – Actualidad",
+    summary:
+      "Aplicación web para practicar idiomas caminando con profes y hablantes nativos, en beta en Buenos Aires.",
     points: [
       "Desarrollo y mantenimiento del frontend y backend de la aplicación web.",
       "Implementación de funcionalidades, resolución de errores y optimización del código.",
@@ -69,7 +72,7 @@ export const skills = [
   },
   {
     area: "Backend y datos",
-    items: ["Node.js", "PostgreSQL", "SQL", "Supabase", "Mercado Pago API"],
+    items: ["Node.js", "Express", "PostgreSQL", "SQL", "Supabase", "Mercado Pago API"],
   },
   { area: "Otros lenguajes", items: ["Python", "Java"] },
   {

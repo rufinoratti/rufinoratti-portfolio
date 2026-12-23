@@ -82,15 +82,15 @@ export const featuredProjects: FeaturedProject[] = [
     },
     gallery: [
       {
-        src: "/proyectos/passnow-inicio.webp",
+        src: "/proyectos/passnow-funciones.webp",
         width: 2000,
         height: 1250,
-        alt: "Inicio de PassNow con un evento destacado, su fecha y su ubicación",
-        caption: "Inicio público con los eventos de la plataforma.",
+        alt: "Sección de PassNow sobre métricas del evento, ventas por RRPP y validación QR en puerta",
+        caption: "Métricas, ventas por RRPP e ingreso con QR.",
       },
     ],
     context:
-      "Un evento necesita vender entradas, saber cuánto aporta cada vendedor y controlar quién ingresa. PassNow reúne esas tareas en una sola plataforma, con una experiencia distinta para cada persona que participa.",
+      "Un evento necesita vender entradas, saber cuánto aporta cada vendedor y controlar quién ingresa. PassNow reúne esas tareas en una sola plataforma, con una experiencia distinta para cada persona que participa. Ya se publicaron eventos de productoras como Fiesta Aura y Nomade.",
     work: {
       title: "Qué incluye",
       items: [
@@ -181,7 +181,7 @@ export const featuredProjects: FeaturedProject[] = [
     summary:
       "Aplicación móvil de subastas con validación de identidad, pujas en vivo, medios de pago y panel de administración. Proyecto universitario en equipo.",
     cvSummary:
-      "Aplicación móvil de subastas con pujas en vivo, gestión de usuarios y publicaciones, y panel de administración. Proyecto universitario en equipo.",
+      "Aplicación móvil de subastas con API REST en Node.js y Express, autenticación JWT, reglas de puja validadas en el servidor, cierre automático y pruebas automatizadas. Proyecto universitario en equipo.",
     stack: ["React Native", "Expo", "TypeScript", "Node.js", "Express", "Supabase"],
     link: {
       href: "https://github.com/rufinoratti/desarrollo-apps",
@@ -217,7 +217,7 @@ export const featuredProjects: FeaturedProject[] = [
       {
         icon: ShieldCheck,
         title: "Las reglas de puja viven en el servidor",
-        body: "Cada oferta debe superar a la actual en al menos un 1% del precio base y, salvo en las categorías oro y platino, no puede excederla en más de un 20%. También se rechaza la oferta de quien ya va ganando.",
+        body: "La primera oferta puede igualar el precio base; las siguientes deben superar a la actual en al menos un 1% de ese precio. Salvo en las categorías oro y platino, ninguna puede excederla en más de un 20% del precio base. También se rechaza la oferta de quien ya va ganando.",
       },
       {
         icon: RefreshCw,

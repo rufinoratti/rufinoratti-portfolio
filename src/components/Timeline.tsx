@@ -28,6 +28,9 @@ export default function Timeline({
               {entry.title}
             </h3>
             <p className="mt-1 text-muted">{entry.place}</p>
+            {entry.summary ? (
+              <p className="mt-4 max-w-[65ch] leading-relaxed">{entry.summary}</p>
+            ) : null}
             <ul className="mt-4 max-w-[65ch] list-disc space-y-2 pl-5 leading-relaxed marker:text-brand">
               {entry.points.map((point) => (
                 <li key={point}>{point}</li>

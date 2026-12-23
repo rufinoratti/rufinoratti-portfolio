@@ -65,6 +65,7 @@ function Entries({ entries }: { entries: Entry[] }) {
       <T style={styles.muted}>
         {entry.place} | {entry.period}
       </T>
+      {entry.summary ? <T>{entry.summary}</T> : null}
       {entry.points.map((point) => (
         <T key={point} style={styles.point}>
           •  {point}
