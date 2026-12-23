@@ -1,11 +1,12 @@
-import Image from "next/image";
-import Link from "next/link";
-import EntryList from "@/components/EntryList";
-import ExternalLink from "@/components/ExternalLink";
+import { Briefcase, GraduationCap } from "lucide-react";
+import Contact from "@/components/Contact";
 import FeaturedProjects from "@/components/FeaturedProjects";
+import Hero from "@/components/Hero";
 import OtherProjects from "@/components/OtherProjects";
+import PageTransition from "@/components/PageTransition";
 import Section from "@/components/Section";
-import SkillList from "@/components/SkillList";
+import Skills from "@/components/Skills";
+import Timeline from "@/components/Timeline";
 import { education, experience, profile, siteUrl } from "@/data/profile";
 
 const structuredData = {
@@ -23,83 +24,50 @@ const structuredData = {
 
 export default function Home() {
   return (
-    <>
-      <section className="grid items-end gap-x-16 gap-y-10 py-14 sm:py-24 md:grid-cols-[minmax(0,1fr)_14rem]">
-        <div>
-          <h1 className="text-5xl font-semibold tracking-[-0.045em] sm:text-7xl">
-            {profile.name}
-          </h1>
-          <p className="mt-6 max-w-[34ch] text-2xl leading-snug tracking-tight text-balance sm:text-3xl sm:leading-snug">
-            Desarrollador full stack. Construyo aplicaciones web de punta a punta.
-          </p>
-          <p className="mt-5 max-w-[58ch] text-lg leading-relaxed text-muted">
-            Hoy trabajo en el frontend y backend de Nomatalk. También fundé
-            PassNow, una ticketera online, y estudio Gestión de Tecnología de la
-            Información en UADE.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <Link href="/#proyectos" className="button-primary">
-              Ver proyectos
-            </Link>
-            <Link href="/cv" className="text-link py-2">
-              Ver CV
-            </Link>
-            <ExternalLink href={profile.github} className="text-link py-2">
-              GitHub
-            </ExternalLink>
-            <ExternalLink href={profile.linkedin} className="text-link py-2">
-              LinkedIn
-            </ExternalLink>
-          </div>
-        </div>
-        <Image
-          src="/rufino-ratti.webp"
-          alt="Retrato de Rufino Ratti"
-          width={640}
-          height={800}
-          loading="eager"
-          sizes="224px"
-          className="hidden w-full rounded-md md:block"
-        />
-      </section>
-
-      <section aria-labelledby="proyectos" className="border-t border-border py-12 sm:py-16">
-        <h2 id="proyectos" className="mb-10 text-xl font-semibold tracking-tight">
-          Proyectos
-        </h2>
-        <FeaturedProjects />
-        <h3 className="mb-5 mt-20 text-lg font-medium tracking-tight sm:mt-28">
-          Otros trabajos
-        </h3>
-        <OtherProjects />
-      </section>
-
-      <Section id="experiencia" title="Experiencia">
-        <EntryList entries={experience} />
-      </Section>
-      <Section id="tecnologias" title="Tecnologías">
-        <SkillList />
-      </Section>
-      <Section id="formacion" title="Formación">
-        <EntryList entries={education} />
-      </Section>
-      <Section id="contacto" title="Contacto">
-        <p className="max-w-[45ch] text-lg leading-relaxed">
-          Estoy disponible para nuevas oportunidades y proyectos freelance.
-        </p>
-        <p className="mt-6">
-          <a
-            href={`mailto:${profile.email}`}
-            className="text-link text-xl font-medium tracking-tight break-words sm:text-3xl"
+    <PageTransition>
+      <Hero />
+      <div className="space-y-24 sm:space-y-36">
+        <section aria-labelledby="proyectos">
+          <h2
+            id="proyectos"
+            className="mb-9 text-4xl font-bold tracking-[-0.03em] sm:text-6xl"
           >
-            {profile.email}
-          </a>
-        </p>
-      </Section>
+            Proyectos
+          </h2>
+          <FeaturedProjects />
+          <h3 className="mb-8 mt-20 text-3xl font-bold tracking-[-0.02em] sm:mt-28 sm:text-4xl">
+            Más trabajos
+          </h3>
+          <OtherProjects />
+        </section>
+
+        <Section id="experiencia" title="Experiencia">
+          <Timeline entries={experience} icon={Briefcase} />
+        </Section>
+
+        <section
+          aria-labelledby="tecnologias"
+          className="reveal rounded-[2rem] bg-tint px-6 py-12 sm:rounded-[2.5rem] sm:px-14 sm:py-16"
+        >
+          <h2
+            id="tecnologias"
+            className="mb-10 text-4xl font-bold tracking-[-0.03em] sm:text-5xl"
+          >
+            Tecnologías
+          </h2>
+          <Skills />
+        </section>
+
+        <Section id="formacion" title="Formación">
+          <Timeline entries={education} icon={GraduationCap} />
+        </Section>
+
+        <Contact />
+      </div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-    </>
+    </PageTransition>
   );
 }

@@ -1,27 +1,58 @@
+import { ArrowUpRight, Code } from "lucide-react";
+import Image from "next/image";
 import ExternalLink from "@/components/ExternalLink";
-import { otherProjects } from "@/data/projects";
+import { otherProjects, type OtherProject } from "@/data/projects";
+
+function OtherCard({ project }: { project: OtherProject }) {
+  const Icon = project.link?.label === "Código" ? Code : ArrowUpRight;
+
+  return (
+    <article className="group relative">
+      <div className="relative overflow-hidden rounded-3xl border border-border bg-tint">
+        <Image
+          src={project.image}
+          alt={`Página de inicio de ${project.name}`}
+          width={1200}
+          height={750}
+          sizes="(min-width: 1024px) 350px, (min-width: 640px) 50vw, 100vw"
+          className={`w-full transition-[scale] duration-700 ease-out-expo ${
+            project.link ? "group-hover:scale-105" : ""
+          }`}
+        />
+        {project.link ? (
+          <span
+            aria-hidden="true"
+            className="absolute bottom-3 right-3 flex h-10 items-center gap-2 rounded-full bg-surface px-4 text-sm font-medium shadow-lg shadow-ink/20 transition-colors duration-300 group-hover:bg-brand"
+          >
+            {project.link.label}
+            <Icon className="size-4" />
+          </span>
+        ) : null}
+      </div>
+      <h4 className="mt-4 font-display text-xl font-semibold tracking-tight">
+        {project.link ? (
+          <ExternalLink
+            href={project.link.href}
+            className="transition-colors after:absolute after:inset-0 after:rounded-3xl group-hover:text-accent"
+          >
+            {project.name}
+          </ExternalLink>
+        ) : (
+          project.name
+        )}
+      </h4>
+      <p className="mt-1">{project.kind}</p>
+      <p className="mt-1 text-[0.9375rem] text-muted">{project.stack}</p>
+    </article>
+  );
+}
 
 export default function OtherProjects() {
   return (
-    <ul className="divide-y divide-border border-y border-border">
+    <ul className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
       {otherProjects.map((project) => (
-        <li
-          key={project.name}
-          className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-1 py-4 lg:grid-cols-[13rem_minmax(0,1fr)_16rem_4rem] lg:items-baseline"
-        >
-          <h4 className="font-medium">{project.name}</h4>
-          <p className="col-start-1 text-[0.9375rem] lg:col-start-2">{project.kind}</p>
-          <p className="col-start-1 text-[0.9375rem] text-muted lg:col-start-3">
-            {project.stack}
-          </p>
-          {project.link ? (
-            <p className="col-start-2 row-start-1 text-[0.9375rem] lg:col-start-4 lg:text-right">
-              <ExternalLink href={project.link.href}>
-                {project.link.label}
-                <span className="sr-only"> de {project.name}</span>
-              </ExternalLink>
-            </p>
-          ) : null}
+        <li key={project.name} className="reveal">
+          <OtherCard project={project} />
         </li>
       ))}
     </ul>

@@ -12,12 +12,15 @@ export default function Section({
   return (
     <section
       aria-labelledby={id}
-      className="grid gap-x-10 gap-y-6 border-t border-border py-12 md:grid-cols-[13rem_minmax(0,1fr)] sm:py-16"
+      className="grid gap-x-12 gap-y-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
     >
-      <h2 id={id} className="text-xl font-semibold tracking-tight">
+      <h2
+        id={id}
+        className="text-4xl font-bold tracking-[-0.03em] sm:text-5xl lg:sticky lg:top-28 lg:self-start"
+      >
         {title}
       </h2>
-      <div>{children}</div>
+      <div className="reveal">{children}</div>
     </section>
   );
 }

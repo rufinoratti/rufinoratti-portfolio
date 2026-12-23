@@ -1,55 +1,85 @@
-import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { featuredProjects } from "@/data/projects";
+import ProjectCover from "@/components/ProjectCover";
+import { featuredProjects, type FeaturedProject } from "@/data/projects";
+
+function FeaturedCard({ project, wide }: { project: FeaturedProject; wide: boolean }) {
+  const { tone } = project;
+
+  return (
+    <article
+      style={{ backgroundColor: tone.background, color: tone.foreground }}
+      className={`group relative grid h-full overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] ${
+        wide ? "lg:min-h-[30rem] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : "grid-rows-[1fr_auto]"
+      }`}
+    >
+      <div className="flex flex-col p-7 sm:p-10">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h3 className="text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
+              <Link
+                href={`/proyectos/${project.slug}`}
+                transitionTypes={["nav-forward"]}
+                className="outline-none after:absolute after:inset-0 after:rounded-[inherit] focus-visible:after:outline-2 focus-visible:after:-outline-offset-6 focus-visible:after:outline-current"
+              >
+                {project.name}
+              </Link>
+            </h3>
+            <p style={{ color: tone.muted }} className="mt-2">
+              {project.kind}
+            </p>
+          </div>
+          <span
+            aria-hidden="true"
+            style={{ backgroundColor: tone.accent, color: tone.background }}
+            className="grid size-12 shrink-0 place-items-center rounded-full transition-[rotate,scale] duration-500 ease-out-expo group-hover:rotate-45 group-hover:scale-110"
+          >
+            <ArrowUpRight className="size-5" />
+          </span>
+        </div>
+        <p className="mt-6 max-w-[48ch] text-lg leading-relaxed">{project.summary}</p>
+        <p
+          style={{ color: tone.muted }}
+          className={`mt-5 text-[0.9375rem] leading-relaxed ${wide ? "lg:mt-auto lg:pt-6" : ""}`}
+        >
+          <span className="block font-medium" style={{ color: tone.foreground }}>
+            {project.role}
+          </span>
+          {project.stack.join(", ")}
+        </p>
+      </div>
+      <div
+        className={
+          wide
+            ? "relative h-64 sm:h-96 lg:h-auto"
+            : "h-64 overflow-hidden px-7 sm:h-80 sm:px-10"
+        }
+      >
+        <div
+          className={`transition-[translate,scale] duration-700 ease-out-expo group-hover:-translate-y-3 group-hover:scale-[1.02] ${
+            wide
+              ? "absolute left-7 top-2 w-[115%] sm:left-10 lg:left-4 lg:top-14 lg:w-[108%]"
+              : ""
+          }`}
+        >
+          <ProjectCover
+            project={project}
+            eager={wide}
+            sizes="(min-width: 1024px) 680px, 110vw"
+            className={wide ? "rounded-2xl shadow-2xl shadow-black/40" : ""}
+          />
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export default function FeaturedProjects() {
   return (
-    <ul className="space-y-16 sm:space-y-24">
+    <ul className="grid gap-5 lg:grid-cols-2">
       {featuredProjects.map((project, index) => (
-        <li key={project.slug}>
-          <article className="group relative grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-            <div className="overflow-hidden rounded-md border border-border bg-subtle">
-              <Image
-                src={project.cover.src}
-                alt={project.cover.alt}
-                width={project.cover.width}
-                height={project.cover.height}
-                loading={index === 0 ? "eager" : "lazy"}
-                sizes="(min-width: 1152px) 620px, (min-width: 1024px) 56vw, 100vw"
-                className="aspect-[16/10] w-full object-cover"
-              />
-            </div>
-            <div className="flex flex-col">
-              <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                <Link
-                  href={`/proyectos/${project.slug}`}
-                  className="transition-colors after:absolute after:inset-0 group-hover:text-accent"
-                >
-                  {project.name}
-                </Link>
-              </h3>
-              <p className="mt-1 text-muted">{project.kind}</p>
-              <p className="mt-5 leading-relaxed">{project.summary}</p>
-              <p
-                aria-hidden="true"
-                className="mt-4 self-start underline decoration-border underline-offset-[0.3em] transition-colors group-hover:text-accent group-hover:decoration-current"
-              >
-                Ver proyecto
-              </p>
-              <dl className="mt-6 space-y-3 border-t border-border pt-5 text-[0.9375rem] lg:mt-auto">
-                <div className="grid grid-cols-[4rem_minmax(0,1fr)] gap-x-4">
-                  <dt className="text-muted">Rol</dt>
-                  <dd>{project.role}</dd>
-                </div>
-                {project.stack.length > 0 ? (
-                  <div className="grid grid-cols-[4rem_minmax(0,1fr)] gap-x-4">
-                    <dt className="text-muted">Stack</dt>
-                    <dd>{project.stack.join(", ")}</dd>
-                  </div>
-                ) : null}
-              </dl>
-            </div>
-          </article>
+        <li key={project.slug} className={`reveal ${index === 0 ? "lg:col-span-2" : ""}`}>
+          <FeaturedCard project={project} wide={index === 0} />
         </li>
       ))}
     </ul>

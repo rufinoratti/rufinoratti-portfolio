@@ -16,8 +16,8 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#ffffff",
-          color: "#111111",
+          background: "#ff7a3d",
+          color: "#1d1310",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
@@ -27,10 +27,10 @@ export default function Image() {
         <div
           style={{
             display: "flex",
-            borderTop: "2px solid #dddddd",
+            borderTop: "3px solid #1d1310",
             paddingTop: 32,
             fontSize: 28,
-            color: "#5a5a5a",
+            color: "#1d1310",
           }}
         >
           {new URL(siteUrl).host}

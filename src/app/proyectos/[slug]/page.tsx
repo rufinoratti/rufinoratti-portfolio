@@ -1,10 +1,13 @@
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { GithubIcon } from "@/components/BrandIcons";
 import ExternalLink from "@/components/ExternalLink";
-import Section from "@/components/Section";
-import { featuredProjects, type ProjectImage } from "@/data/projects";
+import PageTransition from "@/components/PageTransition";
+import ProjectCover from "@/components/ProjectCover";
+import { featuredProjects } from "@/data/projects";
 
 export const dynamicParams = false;
 
@@ -35,23 +38,6 @@ export async function generateMetadata({
   };
 }
 
-function Figure({ image, eager = false }: { image: ProjectImage; eager?: boolean }) {
-  return (
-    <figure>
-      <Image
-        src={image.src}
-        alt={image.alt}
-        width={image.width}
-        height={image.height}
-        loading={eager ? "eager" : "lazy"}
-        sizes="(min-width: 1152px) 1088px, 100vw"
-        className="w-full rounded-md border border-border"
-      />
-      <figcaption className="mt-3 text-sm text-muted">{image.caption}</figcaption>
-    </figure>
-  );
-}
-
 export default async function ProjectPage({ params }: PageProps<"/proyectos/[slug]">) {
   const { slug } = await params;
   const index = featuredProjects.findIndex((item) => item.slug === slug);
@@ -59,6 +45,8 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
 
   const project = featuredProjects[index];
   const next = featuredProjects[(index + 1) % featuredProjects.length];
+  const { tone } = project;
+  const isRepository = project.link.href.startsWith("https://github.com");
   const facts = [
     { label: "Rol", value: project.role },
     { label: "Período", value: project.period },
@@ -66,74 +54,158 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
   ].filter((fact) => fact.value);
 
   return (
-    <article>
-      <header className="grid gap-x-16 gap-y-10 pb-12 pt-10 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div>
-          <Link href="/#proyectos" className="text-link inline-block py-2 text-[0.9375rem] text-muted">
-            Todos los proyectos
-          </Link>
-          <h1 className="mt-6 text-5xl font-semibold tracking-[-0.045em] sm:text-7xl">
-            {project.name}
-          </h1>
-          <p className="mt-6 max-w-[56ch] text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
-            {project.summary}
-          </p>
-          <ExternalLink href={project.link.href} className="button-primary mt-8">
-            {project.link.label}
-          </ExternalLink>
-        </div>
-        <dl className="space-y-5 self-end border-t border-border pt-5 text-[0.9375rem] lg:border-t-0 lg:pt-0">
-          {facts.map((fact) => (
-            <div key={fact.label}>
-              <dt className="text-muted">{fact.label}</dt>
-              <dd className="mt-0.5">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </header>
-
-      <div className="pb-14 sm:pb-20">
-        <Figure image={project.cover} eager />
-      </div>
-
-      <Section id="contexto" title="Contexto">
-        <p className="max-w-[65ch] text-lg leading-relaxed">{project.context}</p>
-      </Section>
-      <Section id="trabajo" title={project.work.title}>
-        <ul className="max-w-[68ch] list-disc space-y-3 pl-5 leading-relaxed marker:text-muted">
-          {project.work.items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </Section>
-      <Section id="funcionamiento" title="Cómo funciona">
-        <div className="space-y-9">
-          {project.details.map((detail) => (
-            <div key={detail.title}>
-              <h3 className="text-lg font-medium tracking-tight">{detail.title}</h3>
-              <p className="mt-2 max-w-[65ch] leading-relaxed text-muted">{detail.body}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {project.gallery.length > 0 ? (
-        <div className="space-y-12 pb-14 sm:pb-20">
-          {project.gallery.map((image) => (
-            <Figure key={image.src} image={image} />
-          ))}
-        </div>
-      ) : null}
-
-      <nav aria-label="Siguiente proyecto" className="border-t border-border py-12 sm:py-16">
-        <p className="text-muted">Siguiente proyecto</p>
-        <Link
-          href={`/proyectos/${next.slug}`}
-          className="mt-1 inline-block text-3xl font-semibold tracking-tight transition-colors hover:text-accent sm:text-4xl"
+    <PageTransition>
+      <article className="pt-8 sm:pt-10">
+        <header
+          style={{ backgroundColor: tone.background, color: tone.foreground }}
+          className="overflow-hidden rounded-[2rem] sm:rounded-[2.5rem]"
         >
-          {next.name}
-        </Link>
-      </nav>
-    </article>
+          <div className="px-6 pt-7 sm:px-14 sm:pt-12">
+            <Link
+              href="/#proyectos"
+              transitionTypes={["nav-back"]}
+              className="group -ml-2 inline-flex h-11 items-center gap-2 rounded-full px-2 focus-visible:outline-current"
+            >
+              <ArrowLeft
+                aria-hidden="true"
+                className="size-5 transition-[translate] duration-300 ease-out-expo group-hover:-translate-x-1"
+              />
+              Todos los proyectos
+            </Link>
+            <h1 className="mt-6 text-6xl font-extrabold leading-[0.95] tracking-[-0.04em] sm:text-8xl">
+              {project.name}
+            </h1>
+            <div className="mt-7 grid gap-x-16 gap-y-9 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+              <div>
+                <p className="max-w-[52ch] text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
+                  {project.summary}
+                </p>
+                <ExternalLink
+                  href={project.link.href}
+                  className="button group mt-8 bg-(--button) text-(--button-text) hover:opacity-85 focus-visible:outline-current"
+                  style={{ "--button": tone.accent, "--button-text": tone.background }}
+                >
+                  {isRepository ? <GithubIcon /> : null}
+                  {project.link.label}
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </ExternalLink>
+              </div>
+              <dl className="space-y-4">
+                {facts.map((fact) => (
+                  <div key={fact.label}>
+                    <dt style={{ color: tone.muted }} className="text-[0.9375rem]">
+                      {fact.label}
+                    </dt>
+                    <dd className="mt-0.5">{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+          <div className="mx-auto mt-12 max-h-72 max-w-3xl overflow-hidden px-6 pt-4 sm:max-h-[32rem] sm:px-0">
+            <ProjectCover
+              project={project}
+              eager
+              sizes="(min-width: 768px) 768px, 100vw"
+              className="rounded-t-2xl"
+            />
+          </div>
+        </header>
+
+        <div className="mt-20 space-y-20 sm:mt-28 sm:space-y-28">
+          <p className="reveal max-w-[34ch] font-display text-2xl font-medium leading-snug tracking-tight sm:text-4xl sm:leading-snug">
+            {project.context}
+          </p>
+
+          <section aria-labelledby="trabajo">
+            <h2 id="trabajo" className="text-3xl font-bold tracking-[-0.03em] sm:text-5xl">
+              {project.work.title}
+            </h2>
+            <ul className="mt-9 grid gap-x-12 gap-y-5 md:grid-cols-2">
+              {project.work.items.map((item) => (
+                <li key={item} className="reveal flex gap-4 text-lg leading-relaxed">
+                  <span
+                    aria-hidden="true"
+                    style={{ backgroundColor: tone.background, color: tone.accent }}
+                    className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full"
+                  >
+                    <Check className="size-4" strokeWidth={2.5} />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="funcionamiento">
+            <h2
+              id="funcionamiento"
+              className="text-3xl font-bold tracking-[-0.03em] sm:text-5xl"
+            >
+              Cómo funciona
+            </h2>
+            <div className="mt-9 grid gap-5 md:grid-cols-3">
+              {project.details.map(({ icon: Icon, title, body }) => (
+                <div key={title} className="reveal group rounded-[2rem] bg-tint p-7">
+                  <span
+                    aria-hidden="true"
+                    style={{ backgroundColor: tone.background, color: tone.accent }}
+                    className="grid size-13 place-items-center rounded-2xl transition-[rotate] duration-500 ease-out-expo group-hover:-rotate-8"
+                  >
+                    <Icon className="size-6" />
+                  </span>
+                  <h3 className="mt-6 text-xl font-semibold leading-tight tracking-tight">
+                    {title}
+                  </h3>
+                  <p className="mt-3 leading-relaxed text-muted">{body}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {project.gallery.map((image) => (
+            <figure key={image.src} className="reveal">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                sizes="(min-width: 1152px) 1088px, 100vw"
+                className="w-full rounded-3xl border border-border sm:rounded-[2.5rem]"
+              />
+              <figcaption className="mt-4 text-[0.9375rem] text-muted">
+                {image.caption}
+              </figcaption>
+            </figure>
+          ))}
+
+          <nav aria-label="Siguiente proyecto">
+            <Link
+              href={`/proyectos/${next.slug}`}
+              transitionTypes={["nav-forward"]}
+              style={{ backgroundColor: next.tone.background, color: next.tone.foreground }}
+              className="group flex items-center justify-between gap-6 rounded-[2rem] px-7 py-9 sm:rounded-[2.5rem] sm:px-14 sm:py-12"
+            >
+              <span>
+                <span style={{ color: next.tone.muted }}>Siguiente proyecto</span>
+                <span className="mt-1 block font-display text-4xl font-bold tracking-[-0.03em] sm:text-6xl">
+                  {next.name}
+                </span>
+              </span>
+              <span
+                aria-hidden="true"
+                style={{ backgroundColor: next.tone.accent, color: next.tone.background }}
+                className="grid size-14 shrink-0 place-items-center rounded-full transition-[translate] duration-500 ease-out-expo group-hover:translate-x-2 sm:size-18"
+              >
+                <ArrowRight className="size-6" />
+              </span>
+            </Link>
+          </nav>
+        </div>
+      </article>
+    </PageTransition>
   );
 }

@@ -1,9 +1,30 @@
+import {
+  BadgeCheck,
+  CalendarCheck,
+  ChartNoAxesColumn,
+  QrCode,
+  RefreshCw,
+  Search,
+  ShieldCheck,
+  TimerReset,
+  Wallet,
+  type LucideIcon,
+} from "lucide-react";
+
 export type ProjectImage = {
   src: string;
   width: number;
   height: number;
   alt: string;
   caption: string;
+};
+
+/** Colores del panel de cada proyecto, tomados de su propia identidad. */
+export type Tone = {
+  background: string;
+  foreground: string;
+  muted: string;
+  accent: string;
 };
 
 export type FeaturedProject = {
@@ -18,11 +39,12 @@ export type FeaturedProject = {
   /** Vacío cuando el stack todavía no está confirmado: la interfaz omite el dato. */
   stack: string[];
   link: { href: string; label: string };
+  tone: Tone;
   cover: ProjectImage;
   gallery: ProjectImage[];
   context: string;
   work: { title: string; items: string[] };
-  details: { title: string; body: string }[];
+  details: { icon: LucideIcon; title: string; body: string }[];
 };
 
 export const featuredProjects: FeaturedProject[] = [
@@ -45,12 +67,18 @@ export const featuredProjects: FeaturedProject[] = [
       "Zod",
     ],
     link: { href: "https://www.passnow.com.ar", label: "Visitar passnow.com.ar" },
+    tone: {
+      background: "#17142b",
+      foreground: "#f6f4ff",
+      muted: "#b9b3da",
+      accent: "#bdb9ff",
+    },
     cover: {
-      src: "/proyectos/passnow-panel.webp",
-      width: 2000,
-      height: 1250,
-      alt: "Página para productoras de PassNow con una vista del panel de ventas, ocupación y entradas escaneadas",
-      caption: "Presentación del panel para productoras, con datos de ejemplo.",
+      src: "/proyectos/passnow-tablero.webp",
+      width: 1520,
+      height: 1128,
+      alt: "Panel de PassNow con recaudación, entradas vendidas, ocupación, RRPP activos y ritmo de ventas",
+      caption: "Panel para productoras, con datos de ejemplo.",
     },
     gallery: [
       {
@@ -75,14 +103,17 @@ export const featuredProjects: FeaturedProject[] = [
     },
     details: [
       {
+        icon: Wallet,
         title: "El dinero va a la cuenta de la productora",
         body: "La recaudación se acredita en la cuenta de Mercado Pago que vincula cada organizador. El cargo de servicio lo paga el comprador, así la productora recibe el precio completo de la entrada.",
       },
       {
+        icon: QrCode,
         title: "Un QR por entrada",
         body: "Cada entrada tiene su propio código, aunque se compren varias juntas. Si ya fue usado, el sistema lo indica en el control de acceso.",
       },
       {
+        icon: ChartNoAxesColumn,
         title: "Métricas a partir de ventas reales",
         body: "El panel calcula sus números con órdenes aprobadas y accesos registrados, y separa la venta directa de la que llega por RRPP.",
       },
@@ -98,12 +129,18 @@ export const featuredProjects: FeaturedProject[] = [
       "Aplicación web que conecta a personas que quieren practicar un idioma con profes y hablantes nativos para conversar mientras caminan. Trabajo en su frontend y backend.",
     stack: [],
     link: { href: "https://nomatalk.com.ar", label: "Visitar nomatalk.com.ar" },
+    tone: {
+      background: "#dfe9c4",
+      foreground: "#16301f",
+      muted: "#40594a",
+      accent: "#2f5f49",
+    },
     cover: {
-      src: "/proyectos/nomatalk-profes.webp",
-      width: 2000,
-      height: 1250,
-      alt: "Página de Nomatalk para profes con dos pantallas de la aplicación: inicio con agenda y lista de caminatas",
-      caption: "Página para profes, con pantallas de la aplicación.",
+      src: "/proyectos/nomatalk-app.webp",
+      width: 1179,
+      height: 1047,
+      alt: "Dos pantallas de Nomatalk: inicio de un guía con su agenda y lista de caminatas",
+      caption: "Inicio de un guía y lista de caminatas.",
     },
     gallery: [
       {
@@ -127,14 +164,17 @@ export const featuredProjects: FeaturedProject[] = [
     },
     details: [
       {
+        icon: Search,
         title: "Búsqueda de guías",
         body: "Los estudiantes filtran por idioma, zona, disponibilidad, precio y especialidad.",
       },
       {
+        icon: CalendarCheck,
         title: "Solicitudes y agenda",
         body: "Cada guía define sus horarios, duraciones y tarifas. Una caminata se confirma solo cuando acepta la solicitud.",
       },
       {
+        icon: BadgeCheck,
         title: "Alta y verificación",
         body: "Los guías completan un alta de ocho pasos, con una revisión manual de su identidad y su perfil.",
       },
@@ -155,10 +195,16 @@ export const featuredProjects: FeaturedProject[] = [
       href: "https://github.com/rufinoratti/desarrollo-apps",
       label: "Ver código en GitHub",
     },
+    tone: {
+      background: "#ffd35c",
+      foreground: "#1c1608",
+      muted: "#5c4a14",
+      accent: "#1c1608",
+    },
     cover: {
       src: "/proyectos/rematix-app.webp",
-      width: 1242,
-      height: 776,
+      width: 1082,
+      height: 730,
       alt: "Tres pantallas de Rematix: bienvenida, inicio con subastas activas y resumen de un lote ganado",
       caption: "Bienvenida, subastas activas y liquidación de un lote ganado.",
     },
@@ -177,14 +223,17 @@ export const featuredProjects: FeaturedProject[] = [
     },
     details: [
       {
+        icon: ShieldCheck,
         title: "Las reglas de puja viven en el servidor",
         body: "Cada oferta debe superar a la actual en al menos un 1% del precio base y, salvo en las categorías oro y platino, no puede excederla en más de un 20%. También se rechaza la oferta de quien ya va ganando.",
       },
       {
+        icon: RefreshCw,
         title: "Actualización por consultas periódicas",
         body: "La pantalla del lote consulta las pujas cada segundo y las notificaciones se revisan cada cinco. Es más simple de operar que una conexión persistente, a cambio de hacer más solicitudes.",
       },
       {
+        icon: TimerReset,
         title: "Cierre automático y pruebas",
         body: "Una tarea programada busca cada dos minutos las subastas vencidas y define los ganadores. La API y las pantallas principales tienen pruebas automatizadas.",
       },
@@ -198,18 +247,21 @@ export type OtherProject = {
   name: string;
   kind: string;
   stack: string;
-  link?: { href: string; label: string };
+  image: string;
+  link?: { href: string; label: "Sitio" | "Código" };
 };
 
 export const otherProjects: OtherProject[] = [
   {
     name: "Ratti & Capponi",
+    image: "/proyectos/ratti-capponi.webp",
     kind: "Sitio para un estudio de arquitectura",
     stack: "React, TypeScript, Tailwind CSS",
     link: { href: "https://ratti-capponi.vercel.app/", label: "Sitio" },
   },
   {
     name: "Adolfina Lorenzetti",
+    image: "/proyectos/adolfina-lorenzetti.webp",
     kind: "Portfolio de diseño de interiores",
     stack: "Next.js, React, Tailwind CSS",
     link: {
@@ -219,23 +271,27 @@ export const otherProjects: OtherProject[] = [
   },
   {
     name: "El Proveedor",
+    image: "/proyectos/el-proveedor.webp",
     kind: "Catálogo de vinos con filtros",
     stack: "React, JavaScript, Tailwind CSS",
     link: { href: "https://proveedor-vinos.vercel.app/", label: "Sitio" },
   },
   {
     name: "Florentina Cora",
+    image: "/proyectos/florentina-cora.webp",
     kind: "Tienda online de joyería de autor",
     stack: "Tiendanube",
   },
   {
     name: "La Piruca",
+    image: "/proyectos/la-piruca.webp",
     kind: "Tienda online de productos criollos",
     stack: "Tiendanube",
     link: { href: "https://lapiruca3.mitiendanube.com/", label: "Sitio" },
   },
   {
     name: "La Trastienda de Ver",
+    image: "/proyectos/la-trastienda.webp",
     kind: "Tienda online multimarca",
     stack: "Tiendanube",
     link: { href: "https://latrastiendadever.mitiendanube.com/", label: "Sitio" },
