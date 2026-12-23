@@ -33,7 +33,7 @@ function OtherCard({ project }: { project: OtherProject }) {
         {project.link ? (
           <ExternalLink
             href={project.link.href}
-            className="transition-colors after:absolute after:inset-0 after:rounded-3xl group-hover:text-accent"
+            className="transition-colors after:absolute after:inset-0 after:z-10 after:rounded-3xl group-hover:text-accent"
           >
             {project.name}
           </ExternalLink>

@@ -20,7 +20,7 @@ function FeaturedCard({ project, wide }: { project: FeaturedProject; wide: boole
               <Link
                 href={`/proyectos/${project.slug}`}
                 transitionTypes={["nav-forward"]}
-                className="outline-none after:absolute after:inset-0 after:rounded-[inherit] focus-visible:after:outline-2 focus-visible:after:-outline-offset-6 focus-visible:after:outline-current"
+                className="outline-none after:absolute after:inset-0 after:z-10 after:rounded-[inherit] focus-visible:after:outline-2 focus-visible:after:-outline-offset-6 focus-visible:after:outline-current"
               >
                 {project.name}
               </Link>

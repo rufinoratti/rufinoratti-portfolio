@@ -86,7 +86,7 @@ export default function CurriculumPage() {
                   <Link
                     href={`/proyectos/${slug}`}
                     transitionTypes={["nav-forward"]}
-                    className="outline-none after:absolute after:inset-0 after:rounded-[2rem] focus-visible:after:outline-2 focus-visible:after:-outline-offset-6 focus-visible:after:outline-current"
+                    className="outline-none after:absolute after:inset-0 after:z-10 after:rounded-[2rem] focus-visible:after:outline-2 focus-visible:after:-outline-offset-6 focus-visible:after:outline-current"
                   >
                     {name}
                   </Link>
