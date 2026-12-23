@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import { profile, siteUrl } from "@/data/profile";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -7,51 +10,29 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const title = `${profile.name} | ${profile.role}`;
+const description =
+  "Portfolio de Rufino Ratti, desarrollador full stack. Proyectos web, experiencia, CV y contacto.";
 
 export const viewport: Viewport = {
-  themeColor: "#fcfaf8",
+  themeColor: "#ffffff",
   colorScheme: "light",
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rufinoratti-portfolio.vercel.app"),
-  title: "Rufino Ratti | Desarrollador Full Stack",
-  description:
-    "Portfolio de Rufino Ratti, desarrollador full stack. Proyectos web, experiencia y contacto.",
-  keywords: [
-    "Rufino Ratti",
-    "desarrollador full stack",
-    "desarrollador web",
-    "React",
-    "Next.js",
-    "portfolio",
-  ],
-  alternates: {
-    canonical: "/",
-  },
+  metadataBase: new URL(siteUrl),
+  title: { default: title, template: `%s | ${profile.name}` },
+  description,
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "es_AR",
     url: "/",
-    siteName: "Rufino Ratti",
-    title: "Rufino Ratti | Desarrollador Full Stack",
-    description:
-      "Portfolio de Rufino Ratti: proyectos web, experiencia y contacto.",
+    siteName: profile.name,
+    title,
+    description,
   },
-  twitter: {
-    card: "summary",
-    title: "Rufino Ratti | Desarrollador Full Stack",
-    description:
-      "Portfolio de Rufino Ratti: proyectos web, experiencia y contacto.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -60,15 +41,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="es" data-scroll-behavior="smooth" className={geistSans.variable}>
       <body className="font-sans antialiased">
         <a
           href="#contenido-principal"
-          className="sr-only fixed left-6 top-4 z-[70] rounded-full bg-ink px-4 py-2 text-sm font-medium text-surface focus:not-sr-only focus:outline-2 focus:outline-offset-4 focus:outline-accent"
+          className="sr-only z-[70] rounded-md bg-ink px-4 py-2 text-sm font-medium text-surface focus:not-sr-only focus:fixed focus:left-5 focus:top-3"
         >
           Ir al contenido principal
         </a>
-        {children}
+        <Header />
+        <main id="contenido-principal" className="mx-auto max-w-6xl px-5 sm:px-8">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );
