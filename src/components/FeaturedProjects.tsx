@@ -55,7 +55,6 @@ function FeaturedCard({ project, wide }: { project: FeaturedProject; wide: boole
           <div className="transition-[scale] duration-700 ease-out-expo group-hover:scale-[1.04]">
             <ProjectCover
               project={project}
-              eager={wide}
               sizes={
                 wide
                   ? "(min-width: 1024px) 620px, 100vw"

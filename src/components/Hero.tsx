@@ -1,6 +1,7 @@
 import { ArrowDown } from "lucide-react";
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import SectionLink from "@/components/SectionLink";
 import SocialLinks from "@/components/SocialLinks";
 import { profile } from "@/data/profile";
 
@@ -33,10 +34,10 @@ export default function Hero() {
           Información en UADE.
         </p>
         <div style={delay(230)} className="rise mt-9 flex flex-wrap gap-3">
-          <a href="#proyectos" className="button button-ink group">
+          <SectionLink href="/#proyectos" className="button button-ink group">
             Ver proyectos
             <ArrowDown aria-hidden="true" className="group-hover:translate-y-0.5" />
-          </a>
+          </SectionLink>
           <SocialLinks />
         </div>
       </div>
@@ -47,6 +48,7 @@ export default function Hero() {
         width={800}
         height={1000}
         loading="eager"
+        fetchPriority="high"
         sizes="(min-width: 640px) 384px, 320px"
         style={delay(180)}
         className="rise mx-auto w-full max-w-80 rounded-[2.5rem] sm:max-w-96"

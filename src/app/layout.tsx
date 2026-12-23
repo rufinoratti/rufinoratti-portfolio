@@ -48,13 +48,12 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${bricolage.variable}`}
     >
       <body className="font-sans antialiased">
         <a
           href="#contenido-principal"
-          className="sr-only z-[70] rounded-full bg-ink px-4 py-2 text-sm font-medium text-surface focus:not-sr-only focus:fixed focus:left-5 focus:top-3"
+          className="sr-only z-[70] rounded-full bg-ink px-4 py-2 text-sm font-medium text-surface focus:not-sr-only focus:fixed focus:left-5 focus:top-5 focus:px-4 focus:py-2"
         >
           Ir al contenido principal
         </a>

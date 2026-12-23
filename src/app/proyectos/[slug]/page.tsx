@@ -7,6 +7,7 @@ import { GithubIcon } from "@/components/BrandIcons";
 import ExternalLink from "@/components/ExternalLink";
 import PageTransition from "@/components/PageTransition";
 import ProjectCover from "@/components/ProjectCover";
+import { profile } from "@/data/profile";
 import { featuredProjects } from "@/data/projects";
 
 export const dynamicParams = false;
@@ -33,7 +34,7 @@ export async function generateMetadata({
       url,
       title: `${project.name} | ${project.kind}`,
       description: project.summary,
-      images: ["/opengraph-image"],
+      siteName: profile.name,
     },
   };
 }
@@ -116,7 +117,7 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
         </header>
 
         <div className="mt-20 space-y-20 sm:mt-28 sm:space-y-28">
-          <p className="reveal max-w-[34ch] font-display text-2xl font-medium leading-snug tracking-tight sm:text-4xl sm:leading-snug">
+          <p className="reveal max-w-[34ch] text-balance font-display text-2xl font-medium leading-snug tracking-tight sm:text-4xl sm:leading-snug">
             {project.context}
           </p>
 
@@ -147,20 +148,22 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
             >
               Cómo funciona
             </h2>
-            <div className="mt-9 grid gap-5 md:grid-cols-3">
+            <div className="mt-9 grid gap-5 lg:grid-cols-3">
               {project.details.map(({ icon: Icon, title, body }) => (
-                <div key={title} className="reveal group rounded-[2rem] bg-tint p-7">
+                <div key={title} className="reveal group rounded-[2rem] bg-tint p-7 sm:max-lg:flex sm:max-lg:gap-7">
                   <span
                     aria-hidden="true"
                     style={{ backgroundColor: tone.background, color: tone.accent }}
-                    className="grid size-13 place-items-center rounded-2xl transition-[rotate] duration-500 ease-out-expo group-hover:-rotate-8"
+                    className="grid size-13 shrink-0 place-items-center rounded-2xl transition-[rotate] duration-500 ease-out-expo group-hover:-rotate-8"
                   >
                     <Icon className="size-6" />
                   </span>
-                  <h3 className="mt-6 text-xl font-semibold leading-tight tracking-tight">
-                    {title}
-                  </h3>
-                  <p className="mt-3 leading-relaxed text-muted">{body}</p>
+                  <div className="mt-6 sm:max-lg:mt-0">
+                    <h3 className="text-xl font-semibold leading-tight tracking-tight">
+                      {title}
+                    </h3>
+                    <p className="mt-3 max-w-[65ch] leading-relaxed text-muted">{body}</p>
+                  </div>
                 </div>
               ))}
             </div>

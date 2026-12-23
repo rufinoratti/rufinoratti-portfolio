@@ -1,8 +1,9 @@
 import { FileText } from "lucide-react";
 import Link from "next/link";
+import SectionLink from "@/components/SectionLink";
 import { profile } from "@/data/profile";
 
-const links = [
+const links: { href: `/#${string}`; label: string; desktopOnly?: boolean }[] = [
   { href: "/#proyectos", label: "Proyectos" },
   { href: "/#experiencia", label: "Experiencia", desktopOnly: true },
   { href: "/#contacto", label: "Contacto" },
@@ -16,11 +17,10 @@ export default function Header() {
     >
       <nav
         aria-label="Principal"
-        className="flex h-16 items-center justify-between rounded-full border border-border bg-surface/95 pl-3 pr-2.5 shadow-[0_8px_30px_-12px_rgb(60_30_10/0.18)] backdrop-blur-xl"
+        className="flex h-16 items-center justify-between rounded-full border border-border bg-surface pl-3 pr-2.5 shadow-[0_8px_30px_-12px_rgb(60_30_10/0.18)]"
       >
-        <Link
+        <SectionLink
           href="/"
-          transitionTypes={["nav-back"]}
           aria-label={`${profile.name}, inicio`}
           className="group flex items-center gap-3 rounded-full"
         >
@@ -33,17 +33,16 @@ export default function Header() {
           <span className="hidden font-display text-lg font-semibold tracking-tight sm:block">
             {profile.name}
           </span>
-        </Link>
+        </SectionLink>
         <ul className="flex items-center text-[0.9375rem] sm:gap-1">
           {links.map((link) => (
             <li key={link.href} className={link.desktopOnly ? "hidden sm:block" : undefined}>
-              <Link
+              <SectionLink
                 href={link.href}
-                transitionTypes={["nav-back"]}
-                className="flex h-11 items-center rounded-full px-3 transition-colors hover:bg-tint hover:text-accent sm:px-4"
+                className="flex h-11 items-center rounded-full px-3 max-[22.5rem]:px-2 transition-colors hover:bg-tint hover:text-accent sm:px-4"
               >
                 {link.label}
-              </Link>
+              </SectionLink>
             </li>
           ))}
           <li className="ml-1">
@@ -52,7 +51,7 @@ export default function Header() {
               transitionTypes={["nav-forward"]}
               className="button button-ink min-h-11 px-4.5"
             >
-              <FileText aria-hidden="true" />
+              <FileText aria-hidden="true" className="max-[22.5rem]:hidden" />
               CV
             </Link>
           </li>

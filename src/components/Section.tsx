@@ -11,11 +11,12 @@ export default function Section({
 }) {
   return (
     <section
-      aria-labelledby={id}
+      id={id}
+      aria-labelledby={`${id}-titulo`}
       className="grid gap-x-12 gap-y-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
     >
       <h2
-        id={id}
+        id={`${id}-titulo`}
         className="text-4xl font-bold tracking-[-0.03em] sm:text-5xl lg:sticky lg:top-28 lg:self-start"
       >
         {title}

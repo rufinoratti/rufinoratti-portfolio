@@ -27,13 +27,17 @@ function OtherCard({ project }: { project: OtherProject }) {
             {project.link.label}
             <Icon className="size-4" />
           </span>
-        ) : null}
+        ) : (
+          <span className="absolute bottom-3 right-3 flex h-10 items-center rounded-full bg-ink/80 px-4 text-sm text-surface">
+            Sitio fuera de línea
+          </span>
+        )}
       </div>
       <h4 className="mt-4 font-display text-xl font-semibold tracking-tight">
         {project.link ? (
           <ExternalLink
             href={project.link.href}
-            className="transition-colors after:absolute after:inset-0 after:z-10 after:rounded-3xl group-hover:text-accent"
+            className="outline-none transition-colors focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent after:absolute after:inset-0 after:z-10 after:rounded-3xl group-hover:text-accent"
           >
             {project.name}
           </ExternalLink>

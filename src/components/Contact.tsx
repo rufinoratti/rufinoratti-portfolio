@@ -12,7 +12,7 @@ export default function Contact() {
         id="contacto"
         className="max-w-[14ch] text-4xl font-bold leading-[1.02] tracking-[-0.03em] sm:text-7xl"
       >
-        Hablemos de tu próximo proyecto
+        ¿Trabajamos juntos?
       </h2>
       <p className="mt-6 max-w-[45ch] text-lg leading-relaxed sm:text-xl">
         Estoy disponible para nuevas oportunidades laborales y proyectos freelance.
@@ -20,7 +20,7 @@ export default function Contact() {
       <div className="mt-9 flex flex-wrap gap-3">
         <a
           href={`mailto:${profile.email}`}
-          className="button bg-ink text-surface hover:bg-surface hover:text-ink"
+          className="button bg-ink text-surface hover:bg-surface hover:text-ink focus-visible:outline-ink"
         >
           <Mail aria-hidden="true" />
           {profile.email}

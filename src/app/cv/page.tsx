@@ -22,6 +22,15 @@ export const metadata: Metadata = {
   description:
     "Currículum de Rufino Ratti, desarrollador full stack y estudiante de Gestión de Tecnología de la Información en UADE.",
   alternates: { canonical: "/cv" },
+  openGraph: {
+    type: "profile",
+    locale: "es_AR",
+    url: "/cv",
+    siteName: profile.name,
+    title: `CV | ${profile.name}`,
+    description: profile.summary,
+    images: ["/opengraph-image"],
+  },
   robots: { index: false, follow: true },
 };
 
